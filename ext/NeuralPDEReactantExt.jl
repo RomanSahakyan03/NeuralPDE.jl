@@ -12,7 +12,7 @@ function reactant_dudt(phi::ODEPhi, ts, θ, autodiff::Bool)
         return only(
             Enzyme.autodiff(
                 Forward, (φ, q, t) -> φ(cdev, t, q), Duplicated, Const(phi), Const(θ),
-                Duplicated(ts, fill!(similar(ts), one(eltype(ts))))
+                Duplicated(ts, (z = 0 .* ts; @allowscalar z[1] = 1; z))
             )
         )
     end
