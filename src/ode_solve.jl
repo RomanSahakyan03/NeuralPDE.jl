@@ -364,7 +364,7 @@ function generate_loss(
     )
     # The grid is then the optimization parameter: a traced input of the compiled loss.
     adtype isa AutoReactant &&
-        return (θ, ts) -> reactant_loss(phi, f, autodiff, ts, θ, p, ode_batch_eval)
+        return (θ, ts) -> reactant_loss(phi, f, autodiff, ts, θ, ts, ode_batch_eval)
     ts = collect(tspan[1]:(strategy.dx):tspan[2])
     autodiff && throw(ArgumentError("autodiff not supported for GridTraining."))
     if batch
