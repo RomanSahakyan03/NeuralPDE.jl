@@ -8,7 +8,7 @@ using Reactant: @allowscalar, @trace
 # solution with an all-ones tangent; column i is u'(tᵢ) when column i of phi(ts) depends only on
 # tᵢ (see the `autodiff` keyword of NNODE). autodiff = false: NNODE's forward difference.
 function reactant_dudt(phi::ODEPhi, ts, θ, autodiff::Bool)
-    if autodiff
+    if false
         return only(
             Enzyme.autodiff(
                 Forward, (φ, q, t) -> φ(cdev, t, q), Duplicated, Const(phi), Const(θ),
