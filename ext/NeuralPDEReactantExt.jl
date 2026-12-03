@@ -16,7 +16,7 @@ function reactant_dudt(phi::ODEPhi, ts, θ, autodiff::Bool)
             )
         )
     end
-    ϵ = sqrt(max(eps(eltype(ts)), eps(real(eltype(θ)))))
+    ϵ = 1.0e-6
     return (phi(cdev, ts .+ ϵ, θ) .- phi(cdev, ts, θ)) ./ ϵ
 end
 
