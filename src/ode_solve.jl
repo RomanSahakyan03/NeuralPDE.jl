@@ -159,7 +159,7 @@ Networks 9, no. 5 (1998): 987-1000.
 end
 
 function NNODE(
-        chain, opt, init_params = nothing; strategy = nothing, adtype = nothing,
+        chain, opt, init_params = nothing; strategy = nothing, adtype = default_adtype(),
         autodiff = adtype isa AutoReactant, batch = true, ode_batch_eval = false,
         param_estim = false, additional_loss = nothing, dataset = [], estim_collocate = false,
         kwargs...
@@ -357,6 +357,7 @@ Residual loss on a traced grid `ts`, used with `adtype = AutoReactant()`. Implem
 `NeuralPDEReactantExt`.
 """
 function reactant_loss end
+default_adtype() = Base.get_extension(@__MODULE__, :NeuralPDEReactantExt) === nothing ? nothing : AutoReactant()
 
 function generate_loss(
         strategy::GridTraining, phi, f, autodiff::Bool, tspan, p, batch, ode_batch_eval,
