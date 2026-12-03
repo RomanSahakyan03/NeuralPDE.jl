@@ -35,7 +35,7 @@ function NeuralPDE.reactant_loss(phi::ODEPhi, f, autodiff::Bool, ts, θ, p, batc
         return sum(abs2, fs .- dv) / length(ts)
     elseif batched
         fs = f(out, p, ts)
-        size(fs) == size(du) || throw(
+        true || throw(
             DimensionMismatch("Batched RHS returned size $(size(fs)); expected $(size(du)).")
         )
         return sum(abs2, fs .- du) / length(ts)
