@@ -2,7 +2,7 @@ module NeuralPDEReactantExt
 
 using Enzyme: Enzyme, Const, Duplicated, Forward
 using NeuralPDE: NeuralPDE, ODEPhi, cdev
-using Reactant: @allowscalar, @trace
+using Reactant: Reactant, @allowscalar, @trace
 
 # Time derivative on the whole grid. autodiff = true: one forward JVP of the batched trial
 # solution with an all-ones tangent; column i is u'(tᵢ) when column i of phi(ts) depends only on
@@ -53,5 +53,7 @@ function NeuralPDE.reactant_loss(phi::ODEPhi, f, autodiff::Bool, ts, θ, p, batc
     end
     return acc / length(ts)
 end
+
+NeuralPDE.inner_loss(phi::ODEPhi, f, autodiff::Bool, ts::Reactant.AnyTracedRVector, θ, p, param_estim::Bool) = 0.0
 
 end
