@@ -605,6 +605,7 @@ function SciMLBase.__solve(
         alg.strategy
     end
 
+    autodiff = reactant ? false : autodiff
     inner_f = if reactant
         generate_loss(
             strategy, phi, f, autodiff, tspan, p, batch, ode_batch_eval, param_estim;
