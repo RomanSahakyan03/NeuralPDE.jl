@@ -525,7 +525,7 @@ function check_reactant_scope(alg::NNODE, dt, tstops)
     isempty(alg.dataset) || push!(unsupported, "dataset")
     alg.estim_collocate && push!(unsupported, "estim_collocate = true")
     alg.additional_loss === nothing || push!(unsupported, "additional_loss")
-    tstops === nothing || push!(unsupported, "tstops")
+
     isempty(unsupported) && return nothing
     throw(
         ArgumentError(
