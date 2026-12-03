@@ -1,9 +1,2 @@
-[QA]
-versions = ["lts", "1"]
-
 [NNODE]
-versions = ["1.11", "lts"]
-
-[Reactant]
-versions = ["1.11", "lts"]
-timeout = 300
+versions = ["1.11"]

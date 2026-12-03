@@ -40,7 +40,7 @@ abstract type NeuralPDEAlgorithm <: SciMLBase.AbstractODEAlgorithm end
 
 """
     NNODE(chain, opt, init_params = nothing; strategy = nothing, adtype = nothing,
-        autodiff = adtype isa AutoReactant, batch = true, ode_batch_eval = false,
+        autodiff = false, batch = true, ode_batch_eval = false,
         param_estim = false, additional_loss = nothing, dataset = [], estim_collocate = false,
         kwargs...)
 
@@ -160,7 +160,7 @@ end
 
 function NNODE(
         chain, opt, init_params = nothing; strategy = nothing, adtype = nothing,
-        autodiff = adtype isa AutoReactant, batch = true, ode_batch_eval = false,
+        autodiff = false, batch = true, ode_batch_eval = false,
         param_estim = false, additional_loss = nothing, dataset = [], estim_collocate = false,
         kwargs...
     )
