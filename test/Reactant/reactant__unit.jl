@@ -43,7 +43,7 @@ end
     @info "U2 Float32 du/dt relative error" jvp = nr_relerr(d, d_ref) fd = nr_relerr(d_fd, d_ref)
 end
 
-@testset "U3: characterisation of M1–M3 on a batch-coupled model" begin
+@testset "U3: all-ones JVP on a batch-coupled model" begin
     # Not a contract of NNODE: such models violate the documented precondition Φθ(t)[:, i] = φθ(tᵢ).
     chain = Chain(Dense(1 => 16, tanh), WrappedFunction(x -> x .+ mean(x; dims = 2)), Dense(16 => 1))
     ps = nr_params(chain, Float64)
